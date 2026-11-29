@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "deploy": {
+    "command": "make publish (build + twine upload to PyPI, using PYPI_TOKEN or an interactive prompt); TestPyPI: make publish-test. Public releases are cut by pushing a v* tag, which triggers .github/workflows/release.yml: make install -> make test -> make build -> pypa/gh-action-pypi-publish -> GitHub Release.",
+    "guide": "",
+    "verify": "",
+    "rollback": ""
+  },
+  "it": {
+    "command": "make test (uv run pytest --cov=octop_browser --cov-report=term-missing); ship bar: make all (format + lint + typecheck + test). Integration tests auto-skip when Chrome/Chromium is unavailable.",
+    "guide": "",
+    "success_criteria": "make all passes green locally and CI is green on Python 3.11 and 3.12 (make lint, make typecheck and make test all succeed); unit tests pass without Chrome, integration tests skip when no Chrome is installed."
+  },
+  "readiness": "ready",
+  "gaps": []
+}
